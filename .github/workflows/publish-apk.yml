@@ -1,0 +1,28 @@
+name: Publish SaraChat APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Publish signed APK
+        uses: ncipollo/release-action@v1
+        with:
+          tag: v1.0
+          name: SaraChat v1.0
+          artifacts: "SaraChat-debug.apk"
+          artifactContentType: "application/vnd.android.package-archive"
+          allowUpdates: true
+          replacesArtifacts: true
+          omitBodyDuringUpdate: true
+          omitNameDuringUpdate: true
